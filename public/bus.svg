@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" fill="none">
+<defs><linearGradient id="body" x1="150" y1="100" x2="670" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="#f9fcff"/><stop offset="1" stop-color="#9baeb9"/></linearGradient><linearGradient id="glass" x1="400" y1="95" x2="450" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6170"/><stop offset="1" stop-color="#152b37"/></linearGradient><linearGradient id="side" x1="50" y1="170" x2="650" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#b9ec69"/><stop offset="1" stop-color="#83b943"/></linearGradient></defs>
+<ellipse cx="412" cy="348" rx="345" ry="25" fill="#0a141e" opacity=".8"/>
+<path d="M66 183L108 133 573 90 704 113 747 157 747 296 711 326 130 327 66 302Z" fill="url(#body)" stroke="#d5e0e5" stroke-width="2"/>
+<path d="M108 133L573 90 704 113 661 134 105 170Z" fill="#d9e3e7"/>
+<path d="M79 184L106 155 570 116 590 131 590 237 79 247Z" fill="url(#glass)"/>
+<path d="M606 131L702 129 730 158 730 230 606 238Z" fill="url(#glass)"/>
+<path d="M79 246L590 235 590 297 79 304Z" fill="url(#side)"/>
+<path d="M606 241L730 233 730 289 709 308 606 299Z" fill="#a0d653"/>
+<path d="M93 165L93 241M169 150L169 241M254 142L254 239M340 135L340 237M427 128L427 237M513 121L513 236M565 119L565 235" stroke="#aabcc5" stroke-width="5"/>
+<path d="M110 157L150 153 150 291 110 292ZM520 126L559 123 559 291 520 293Z" stroke="#142b36" stroke-width="3"/>
+<path d="M125 157V291M539 126V291" stroke="#142b36" stroke-width="2"/>
+<path d="M614 151L714 148 721 173 614 178Z" fill="#0e2029"/><text x="665" y="166" font-size="12" font-family="Arial,sans-serif" text-anchor="middle" fill="#b9ec69" font-weight="bold">WESTHOFF</text>
+<path d="M609 202L721 193M611 205L683 197" stroke="#66818a" stroke-width="2" opacity=".7"/>
+<path d="M611 262L634 259 634 272 611 275ZM705 256L728 253 728 267 705 270Z" fill="#f7fff0"/>
+<path d="M645 274L696 270" stroke="#37514c" stroke-width="4" stroke-linecap="round"/>
+<path d="M77 303L592 296 608 308 710 314 732 300 732 314 711 329 129 330 77 310Z" fill="#263a44"/>
+<g stroke="#26313a" stroke-width="3"><circle cx="202" cy="316" r="36" fill="#18232b"/><circle cx="202" cy="316" r="21" fill="#a9b5b9"/><circle cx="202" cy="316" r="9" fill="#536670"/><circle cx="512" cy="316" r="36" fill="#18232b"/><circle cx="512" cy="316" r="21" fill="#a9b5b9"/><circle cx="512" cy="316" r="9" fill="#536670"/></g>
+<text x="315" y="275" font-family="Arial,sans-serif" font-size="23" font-weight="900" letter-spacing="3" fill="#1c3439">WESTHOFF</text><text x="318" y="287" font-family="Arial,sans-serif" font-size="7" letter-spacing="3" fill="#1c3439">OMNIBUSBETRIEB</text>
+<path d="M599 142L586 145 586 174M736 146L752 151 752 177" stroke="#20333d" stroke-width="4" stroke-linecap="round"/><rect x="747" y="154" width="10" height="27" rx="4" fill="#273b44"/><rect x="581" y="151" width="9" height="25" rx="4" fill="#273b44"/>
+<path d="M75 366H725" stroke="#a5d46b" stroke-opacity=".35" stroke-dasharray="29 15" stroke-width="2"/>
+</svg>

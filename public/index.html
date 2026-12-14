@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Omnibusbetrieb Westhoff – virtueller Omnibusbetrieb in OMSI 2. Neuigkeiten, Fuhrpark und Aufträge auf einen Blick.">
+  <meta name="theme-color" content="#101c29"><title>Omnibusbetrieb Westhoff | OMSI 2</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css"><script src="./demo.js" defer></script><script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="#start" aria-label="Westhoff Startseite"><span class="brand-icon" aria-hidden="true">W<span>.</span></span><span class="brand-text"><strong>WESTHOFF</strong><small>OMNIBUSBETRIEB</small></span></a>
+    <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Hauptnavigation"><a href="#start" data-nav="start">Startseite</a><a href="#neuigkeiten" data-nav="neuigkeiten">Neuigkeiten</a><a href="#fuhrpark" data-nav="fuhrpark">Fuhrpark</a><a href="#auftraege" data-nav="auftraege">Aufträge</a></nav>
+    <a class="btn primary login-link" href="./admin.html">Login <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="start" class="page" aria-labelledby="hero-title">
+      <div class="hero"><div class="hero-content"><div class="eyebrow hero-label"><span></span> DEIN VIRTUELLER OMNIBUSBETRIEB</div><h1 id="hero-title">Mobilität.<br>Mit <em>Westhoff.</em></h1><p>Willkommen beim Omnibusbetrieb Westhoff. Entdecke unseren virtuellen Betrieb in OMSI 2, unsere Fahrzeuge und die Aufträge, auf denen wir unterwegs sind.</p><div class="hero-actions"><a class="btn primary" href="#fuhrpark">Fuhrpark entdecken <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#auftraege">Unsere Aufträge <span aria-hidden="true">→</span></a></div></div><div class="hero-visual"><img src="./bus.svg" alt="Stilisierte Illustration eines Westhoff-Linienbusses"><span class="visual-label">WESTHOFF / OMSI 2</span></div></div>
+      <div class="stats" aria-label="Betrieb in Zahlen"><a href="#fuhrpark" class="stat"><div class="stat-icon">▤</div><div><strong id="stat-buses">–</strong><span>Fahrzeuge im Bestand</span></div><span class="stat-arrow">↗</span></a><a href="#auftraege" class="stat" id="stat-jobs-link"><div class="stat-icon">⇄</div><div><strong id="stat-jobs">–</strong><span>Laufende Aufträge</span></div><span class="stat-arrow">↗</span></a><a href="#neuigkeiten" class="stat"><div class="stat-icon">▧</div><div><strong id="stat-news">–</strong><span>Veröffentlichte Meldungen</span></div><span class="stat-arrow">↗</span></a></div>
+      <section class="home-section"><div class="section-heading"><div><div class="eyebrow">AUS DEM BETRIEB</div><h2>Aktuelle Neuigkeiten</h2></div><a class="text-link" href="#neuigkeiten">Alle Meldungen <span>→</span></a></div><div id="home-news" class="card-grid"></div></section>
+      <section class="home-section"><div class="section-heading"><div><div class="eyebrow">UNSERE FAHRZEUGE</div><h2>Ein Blick in den Fuhrpark</h2></div><a class="text-link" href="#fuhrpark">Zum Fuhrpark <span>→</span></a></div><div id="home-fleet" class="card-grid"></div></section>
+    </section>
+    <section id="neuigkeiten" class="page" hidden aria-labelledby="news-title"><div class="page-heading"><div class="eyebrow">01 / BETRIEBSMELDUNGEN</div><h1 id="news-title">Neuigkeiten<span>.</span></h1><p>Aktuelle Informationen rund um den Omnibusbetrieb Westhoff.</p></div><div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="news-search" type="search" placeholder="Meldungen suchen …" aria-label="Meldungen suchen"></label><span id="news-count" class="result-count" aria-live="polite"></span></div><div id="news-list" class="card-grid"></div></section>
+    <section id="fuhrpark" class="page" hidden aria-labelledby="fleet-title"><div class="page-heading"><div class="eyebrow">02 / UNSERE FAHRZEUGE</div><h1 id="fleet-title">Fuhrpark<span>.</span></h1><p>Vom Stadtbus bis zum Gelenkbus – entdecke unsere virtuellen Fahrzeuge.</p></div><div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="fleet-search" type="search" placeholder="Fahrzeug, Modell, Kennzeichen …" aria-label="Fahrzeuge suchen"></label><label class="filter"><span>Status</span><select id="fleet-filter"><option value="">Alle Fahrzeuge</option></select></label><span id="fleet-count" class="result-count" aria-live="polite"></span></div><div id="fleet-list" class="card-grid"></div></section>
+    <section id="auftraege" class="page" hidden aria-labelledby="jobs-title"><div class="page-heading"><div class="eyebrow">03 / UNSERE EINSÄTZE</div><h1 id="jobs-title">Aufträge<span>.</span></h1><p>Für wen wir fahren, auf welchen Karten und Linien wir unterwegs sind.</p></div><div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="jobs-search" type="search" placeholder="Unternehmen, Karte, Linie …" aria-label="Aufträge suchen"></label><label class="filter"><span>Status</span><select id="jobs-filter"><option value="">Alle Aufträge</option></select></label><span id="jobs-count" class="result-count" aria-live="polite"></span></div><div id="jobs-list" class="jobs-grid"></div></section>
+    <noscript><p>Bitte aktiviere JavaScript, um die Betriebsdaten anzuzeigen.</p></noscript>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><div><a class="brand footer-brand" href="#start"><span class="brand-icon">W<span>.</span></span><span class="brand-text"><strong>WESTHOFF</strong><small>OMNIBUSBETRIEB</small></span></a><p>Ein unabhängiges, virtuelles OMSI-2-Fanprojekt.</p></div><div class="footer-right"><div><a href="#neuigkeiten">Neuigkeiten</a><a href="#fuhrpark">Fuhrpark</a><a href="#auftraege">Aufträge</a></div><p>© <span id="year">2026</span> Omnibusbetrieb Westhoff · Kein realer Verkehrsbetrieb</p></div></div></footer>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-top"><span class="eyebrow" id="detail-label">MELDUNG</span><button id="close-detail" class="close" aria-label="Schließen">×</button></div><div id="detail-body"></div></dialog>
+</body></html>
