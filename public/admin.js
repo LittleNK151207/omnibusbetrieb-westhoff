@@ -1,4 +1,11 @@
 'use strict';
+// Natural vehicle-number order, preserving leading zeros in the displayed number.
+const fleetNumberCollator = new Intl.Collator('de-DE', {numeric:true, sensitivity:'base'});
+function compareFleetNumbers(a,b){
+  const left=String(a??'').trim(),right=String(b??'').trim();
+  if(!left||!right)return Number(!left)-Number(!right);
+  return fleetNumberCollator.compare(left,right);
+}
 const $=id=>document.getElementById(id), node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
 const schemas={fleet:{name:'Fuhrpark',one:'Fahrzeug',sub:'Bestand und Fahrzeugübergaben verwalten',fields:[['Wagennummer','text',true],['Hersteller','text',true],['Modell','text',true],['Fahrzeugtyp','text'],['Kennzeichen','text'],['Baujahr','number'],['Status',['Im Einsatz','Verfügbar','Werkstatt','Ausgemustert'],true],['Bild','photo'],['Beschreibung','textarea']]},news:{name:'Neuigkeiten',one:'Meldung',sub:'Betriebsmeldungen schreiben und veröffentlichen',fields:[['Titel','text',true],['Kategorie','text'],['Datum','date'],['Bild','url'],['Kurztext','textarea'],['Inhalt','textarea']]},jobs:{name:'Aufträge',one:'Auftrag',sub:'Auftraggeber, Karten und Linien verwalten',fields:[['Auftraggeber','text',true],['Auftrag','text',true],['Karte','text'],['Linien','text'],['Status',['Aktiv','Geplant','Pausiert','Abgeschlossen'],true],['Beginn','date'],['Beschreibung','textarea']]}};
 let kind='fleet',rows=[],requestNumber=0,edit=null,busy=false;
@@ -7,7 +14,7 @@ async function api(action,payload={}){if(location.protocol==='file:')throw Error
 function showLogin(){requestNumber++;rows=[];$('dashboard').hidden=true;$('logout').hidden=true;$('login-view').hidden=false;if($('editor').open)$('editor').close();$('admin-list').replaceChildren();$('login-form').reset();}
 function showDashboard(){$('login-view').hidden=true;$('dashboard').hidden=false;$('logout').hidden=false;selectKind(kind);}
 function selectKind(next){kind=next;rows=[];$('admin-search').value='';$('admin-filter').value='all';$('admin-filter').options[3].hidden=kind!=='fleet';$('section-title').textContent=schemas[kind].name;$('section-subtitle').textContent=schemas[kind].sub;$('add').textContent='+ '+schemas[kind].one+' hinzufügen';for(const b of document.querySelectorAll('[data-kind]')){b.classList.toggle('side-active',b.dataset.kind===kind);b.setAttribute('aria-pressed',String(b.dataset.kind===kind));}load();}
-async function load(){const n=++requestNumber;const current=kind;$('admin-list').replaceChildren(node('div','empty','Daten werden geladen …'));$('admin-stats').replaceChildren();$('add').disabled=true;try{const result=await api('list',{kind:current});if(n!==requestNumber)return;rows=result.rows;render();$('add').disabled=false;}catch(e){if(n!==requestNumber)return;rows=[];$('admin-list').replaceChildren(node('div','empty',e.message));message(e.message,true);}}
+async function load(){const n=++requestNumber;const current=kind;$('admin-list').replaceChildren(node('div','empty','Daten werden geladen …'));$('admin-stats').replaceChildren();$('add').disabled=true;try{const result=await api('list',{kind:current});if(n!==requestNumber)return;rows=result.rows;if(current==='fleet')rows.sort((a,b)=>compareFleetNumbers(a.Wagennummer,b.Wagennummer)||Number(a.id)-Number(b.id));render();$('add').disabled=false;}catch(e){if(n!==requestNumber)return;rows=[];$('admin-list').replaceChildren(node('div','empty',e.message));message(e.message,true);}}
 function action(label,fn,cls=''){const b=node('button','plain-btn '+cls,label);b.type='button';b.addEventListener('click',fn);return b;}
 function chip(label,cls='neutral'){return node('span','chip '+cls,label);}
 function title(r){return kind==='fleet'?[r.Wagennummer?'Wagen '+r.Wagennummer:'',r.Hersteller,r.Modell].filter(Boolean).join(' · '):kind==='news'?r.Titel:[r.Auftraggeber,r.Auftrag].filter(Boolean).join(' · ');}

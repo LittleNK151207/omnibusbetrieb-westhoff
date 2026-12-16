@@ -1,4 +1,11 @@
 'use strict';
+// Natural vehicle-number order, preserving leading zeros in the displayed number.
+const fleetNumberCollator = new Intl.Collator('de-DE', {numeric:true, sensitivity:'base'});
+function compareFleetNumbers(a,b){
+  const left=String(a??'').trim(),right=String(b??'').trim();
+  if(!left||!right)return Number(!left)-Number(!right);
+  return fleetNumberCollator.compare(left,right);
+}
 const $ = id => document.getElementById(id);
 const pages = ['start','neuigkeiten','fuhrpark','auftraege'];
 let data = {news:[],fleet:[],jobs:[]};
@@ -54,7 +61,7 @@ function heroMove(delta,manual=false){if(heroRows.length<2)return;if(manual)hero
 function renderHero(){heroRows=data.fleet.map(row=>({...row,source:heroSource(row.image)})).filter(row=>row.source);heroIndex=0;heroDraw();heroSchedule();}
 $('hero-prev').addEventListener('click',()=>heroMove(-1,true));$('hero-next').addEventListener('click',()=>heroMove(1,true));$('hero-pause').addEventListener('click',()=>{heroPlaying=!heroPlaying;heroDraw();heroSchedule();});
 document.addEventListener('visibilitychange',heroSchedule);window.addEventListener('hashchange',()=>queueMicrotask(heroSchedule));
-function renderAll(){renderHero();data.news.sort((a,b)=>str(b.date).localeCompare(str(a.date))||Number(b.id)-Number(a.id));const ready=loadState==='ready';$('stat-buses').textContent=ready?data.fleet.length:'–';$('stat-jobs').textContent=ready?data.jobs.filter(r=>lower(r.status)==='aktiv').length:'–';$('stat-news').textContent=ready?data.news.length:'–';setOptions('fleet-filter',data.fleet);setOptions('jobs-filter',data.jobs);populate('home-news',data.news.slice(0,3),newsCard);populate('home-fleet',data.fleet.slice(0,3),fleetCard);renderLists();}
+function renderAll(){data.fleet.sort((a,b)=>compareFleetNumbers(a.number,b.number)||Number(a.id)-Number(b.id));renderHero();data.news.sort((a,b)=>str(b.date).localeCompare(str(a.date))||Number(b.id)-Number(a.id));const ready=loadState==='ready';$('stat-buses').textContent=ready?data.fleet.length:'–';$('stat-jobs').textContent=ready?data.jobs.filter(r=>lower(r.status)==='aktiv').length:'–';$('stat-news').textContent=ready?data.news.length:'–';setOptions('fleet-filter',data.fleet);setOptions('jobs-filter',data.jobs);populate('home-news',data.news.slice(0,3),newsCard);populate('home-fleet',data.fleet.slice(0,3),fleetCard);renderLists();}
 function notice(message,error=false){const node=$('notice');node.textContent=message;node.classList.toggle('error',error);node.hidden=!message;}
 function showPage(){const hash=location.hash.slice(1);const page=pages.includes(hash)?hash:'start';for(const id of pages)$(id).hidden=id!==page;for(const link of document.querySelectorAll('[data-nav]')){const active=link.dataset.nav===page;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}document.title=(page==='start'?'Omnibusbetrieb Westhoff':{neuigkeiten:'Neuigkeiten',fuhrpark:'Fuhrpark',auftraege:'Aufträge'}[page]+' | Omnibusbetrieb Westhoff')+' | OMSI 2';closeMenu();if(hash!=='main')window.scrollTo(0,0);}
 const toggle=document.querySelector('.menu-toggle');function closeMenu(){$('nav').classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Menü öffnen');}
